@@ -823,6 +823,43 @@
   });
 
   // Initialize
+  function notifyPageOpen() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("test") === "1") return;
+    try {
+      if (sessionStorage.getItem("maitri_open_notified")) return;
+      sessionStorage.setItem("maitri_open_notified", "1");
+    } catch {
+      // Continue if sessionStorage is unavailable
+    }
+
+    const ua = navigator.userAgent || "";
+    const deviceType = /Mobi|Android|iPhone|iPad/i.test(ua) ? "Mobile" : "Desktop";
+    const linkTag = params.get("ref") || params.get("m") || "Direct link";
+
+    fetch(WEB3FORMS_URL, {
+      method: "POST",
+      keepalive: true,
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: "Someone opened Maitri's date link! 👀",
+        event: "Page opened",
+        link_tag: linkTag,
+        device: `${deviceType} (${ua})`,
+        screen: `${window.innerWidth}x${window.innerHeight}`,
+        opened_at: new Date().toLocaleString(),
+        referrer: document.referrer || "Direct / WhatsApp",
+      }),
+    }).catch(() => {
+      // Fail silently in background
+    });
+  }
+
+  notifyPageOpen();
   initFloatingHearts();
   renderDates();
   renderRadioOptions(timeGrid, TIME_OPTIONS, (val) => {
