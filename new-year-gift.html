@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You Won a New Year's Gift! 🎁✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="new-year-gift.css" />
+  <script
+    src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"
+    defer
+  ></script>
+  <script src="new-year-gift.js" defer></script>
+</head>
+<body>
+  <!-- Background music (trimmed from 1:20 onward) -->
+  <audio id="bg-music" src="media/new-year-song.mp3" loop preload="auto"></audio>
+  <button
+    type="button"
+    class="music-toggle"
+    id="music-toggle"
+    aria-label="Toggle background music"
+    aria-pressed="false"
+  >
+    🎵 Play Music
+  </button>
+
+  <!-- Twinkling New Year's atmosphere -->
+  <div class="bg-atmosphere" aria-hidden="true">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+    <div class="sparkles-layer" id="sparkles-layer"></div>
+  </div>
+
+  <!-- Decorative Polaroids around the main card (desktop) -->
+  <div class="ambient-polaroids" aria-hidden="true">
+    <figure class="ambient-polaroid p-top-left">
+      <img src="photos/IMG_20261021_221203_269_1.jpg" alt="" />
+      <figcaption>always smiling ✨</figcaption>
+    </figure>
+    <figure class="ambient-polaroid p-mid-left">
+      <img src="photos/Snapchat-1700338311.jpg" alt="" />
+      <figcaption>favorite person 💕</figcaption>
+    </figure>
+    <figure class="ambient-polaroid p-top-right">
+      <img src="photos/IMG_20261213_202342_121.jpg" alt="" />
+      <figcaption>cutest vibe 🌸</figcaption>
+    </figure>
+    <figure class="ambient-polaroid p-mid-right">
+      <img src="photos/IMG_20261221_042926.jpg" alt="" />
+      <figcaption>new year date? 🥹</figcaption>
+    </figure>
+  </div>
+
+  <main class="page-wrapper">
+    <div class="card-shell" role="region" aria-live="polite">
+      <!-- Progress bar (shown during card-based questions) -->
+      <div class="progress-wrap" id="progress-wrap" hidden>
+        <div class="progress-meta">
+          <span class="progress-label" id="progress-label">Question 1 of 3</span>
+          <span class="progress-badge" id="progress-badge">Gift Survey ✨</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- STEP 0: Main Screen — Won a New Year's Gift + Interactive Gift Box -->
+      <section class="step-panel is-active" id="step-welcome" aria-labelledby="welcome-title">
+        <span class="sparkle-tag">Happy New Year 2027 ✨</span>
+        <h1 class="hero-title" id="welcome-title">
+          You have won a New Year's gift!
+        </h1>
+        <p class="hero-subtitle" id="gift-instruction">
+          Flick or tap the lid of the gift box to see what's inside 👆🎁
+        </p>
+
+        <!-- Interactive 3D-style Gift Box -->
+        <div class="gift-stage" id="gift-stage">
+          <!-- Pop-up coming out of the gift box -->
+          <div class="gift-popup" id="gift-popup" aria-hidden="true">
+            <div class="popup-sparkles" aria-hidden="true">🎉✨❤️</div>
+            <p class="popup-kicker">Surprise Unlocked!</p>
+            <h2 class="popup-headline">You won a date with Ved!</h2>
+          </div>
+
+          <button
+            type="button"
+            class="gift-box"
+            id="gift-box"
+            aria-label="Flick or tap the lid of the gift box to open it"
+          >
+            <span class="gift-glow" aria-hidden="true"></span>
+            <span class="gift-lid" id="gift-lid" aria-hidden="true">
+              <span class="lid-bow">
+                <span class="bow-loop bow-left"></span>
+                <span class="bow-loop bow-right"></span>
+                <span class="bow-knot"></span>
+              </span>
+              <span class="lid-ribbon"></span>
+            </span>
+            <span class="gift-base" aria-hidden="true">
+              <span class="base-ribbon-v"></span>
+              <span class="base-ribbon-h"></span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Claim button (appears after lid is flicked open) -->
+        <div class="claim-wrap" id="claim-wrap" hidden>
+          <button type="button" class="btn btn-primary btn-lg" id="btn-claim">
+            Claim My Gift 🎁
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 1: Birthday Sorry Note + Claim One More Gift -->
+      <section class="step-panel" id="step-sorry" aria-labelledby="sorry-title">
+        <div class="sorry-card">
+          <div class="mini-polaroid">
+            <img src="photos/IMG_20261021_221203_269.jpg" alt="Cute memory" />
+            <span>for you ❤️</span>
+          </div>
+          <span class="sparkle-tag">Wait, one more thing 💌</span>
+          <h2 class="step-title" id="sorry-title">I owe you a birthday gift! 🥺</h2>
+          <p class="sorry-text">
+            I'm really sorry I was unable to give you a gift on your birthday. I didn't forget how special you are — so to make up for it, you can <strong>claim one more gift right now!</strong> ✨
+          </p>
+          <button type="button" class="btn btn-primary btn-lg" id="btn-claim-extra">
+            Claim My Birthday Gift 🎁 →
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 2: 3 Structural Choice Cards (Stuff Toy, Chocolate, Bouquet) -->
+      <section class="step-panel" id="step-choose-gift" aria-labelledby="choose-gift-title">
+        <div class="survey-card">
+          <p class="step-eyebrow">Pick Your Extra Gift</p>
+          <h2 class="step-title" id="choose-gift-title">What would you like? ✨</h2>
+          <p class="step-hint">Choose one of these three cards — I'll ask a few quick questions based on what you pick!</p>
+
+          <div class="choice-cards" role="radiogroup" aria-labelledby="choose-gift-title">
+            <button type="button" class="choice-card" data-gift="Stuff Toy" role="radio" aria-checked="false">
+              <span class="choice-badge">Cuddly</span>
+              <span class="choice-icon" aria-hidden="true">🧸</span>
+              <span class="choice-name">Stuff Toy</span>
+              <span class="choice-desc">Soft, huggable &amp; super cute to keep</span>
+            </button>
+
+            <button type="button" class="choice-card" data-gift="Chocolate" role="radio" aria-checked="false">
+              <span class="choice-badge">Sweet</span>
+              <span class="choice-icon" aria-hidden="true">🍫</span>
+              <span class="choice-name">Chocolate</span>
+              <span class="choice-desc">Rich, melty &amp; impossible to share</span>
+            </button>
+
+            <button type="button" class="choice-card" data-gift="Bouquet" role="radio" aria-checked="false">
+              <span class="choice-badge">Blooms</span>
+              <span class="choice-icon" aria-hidden="true">💐</span>
+              <span class="choice-name">Bouquet</span>
+              <span class="choice-desc">Fresh flowers wrapped with love</span>
+            </button>
+          </div>
+
+          <p class="error-msg" id="err-gift-card" role="alert" hidden>Tap one of the 3 cards above first!</p>
+
+          <div class="step-actions">
+            <button type="button" class="btn btn-ghost" data-prev="step-sorry">← Back</button>
+            <button type="button" class="btn btn-primary" id="btn-start-questions">Continue →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3: Dynamic Card-Based Questions (tailored to selected gift card) -->
+      <section class="step-panel" id="step-question" aria-labelledby="dyn-q-title">
+        <div class="survey-card">
+          <p class="step-eyebrow" id="dyn-q-eyebrow">Question 01</p>
+          <h2 class="step-title" id="dyn-q-title">Question title</h2>
+          <p class="step-hint" id="dyn-q-hint">Choose an option below (or type your own).</p>
+
+          <div class="option-grid" id="dyn-option-grid" role="radiogroup" aria-labelledby="dyn-q-title">
+            <!-- Populated dynamically based on selected gift card -->
+          </div>
+
+          <div class="input-group">
+            <label for="dyn-input" class="sr-only">Your answer</label>
+            <input
+              type="text"
+              id="dyn-input"
+              class="text-input"
+              placeholder="Or type your own answer here..."
+              autocomplete="off"
+            />
+            <p class="error-msg" id="err-dyn" role="alert" hidden>Please choose an option or type your answer!</p>
+          </div>
+
+          <div class="step-actions">
+            <button type="button" class="btn btn-ghost" id="btn-dyn-prev">← Back</button>
+            <button type="button" class="btn btn-primary" id="btn-dyn-next">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 4: Final Reveal + Gift Suggestion -->
+      <section class="step-panel" id="step-reveal" aria-labelledby="reveal-title">
+        <div class="reveal-banner">
+          <div class="reveal-sparkles" aria-hidden="true">🎉🥂✨</div>
+          <p class="thanks-line">Thanks for attending!</p>
+          <h2 class="reveal-title" id="reveal-title">You have won a date with Ved! ❤️</h2>
+          <p class="reveal-note">
+            (Plus your birthday gift is locked in — zero expiry date!)
+          </p>
+        </div>
+
+        <div class="summary-strip" id="summary-strip"></div>
+
+        <div class="suggest-box">
+          <p class="suggest-prompt">
+            And as I gave you no gift yet, you can suggest something specific to buy for you as I don't have that much brain 😅
+          </p>
+          <label for="input-suggestion" class="sr-only">Suggest a gift to buy for you</label>
+          <textarea
+            id="input-suggestion"
+            class="text-input textarea-input"
+            rows="3"
+            placeholder="Drop your gift wish list here... (literally anything you want!)"
+          ></textarea>
+          <p class="error-msg" id="err-suggest" role="alert" hidden>Write at least a tiny hint so my brain knows what to buy!</p>
+
+          <button type="button" class="btn btn-primary btn-full" id="btn-send-suggestion">
+            Send My Suggestion 💌
+          </button>
+
+          <div class="sent-confirmation" id="sent-confirmation" hidden>
+            <span class="sent-icon" aria-hidden="true">✅</span>
+            <div>
+              <strong>Got it!</strong> Your survey &amp; gift suggestion are saved. See you on our date! ✨
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
