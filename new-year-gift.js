@@ -454,8 +454,24 @@
     });
   }
 
+  function getDeviceInfo() {
+    const params = new URLSearchParams(window.location.search);
+    const ua = navigator.userAgent || "";
+    const deviceType = /Mobi|Android|iPhone|iPad/i.test(ua) ? "Mobile" : "Desktop";
+    return {
+      link_tag: params.get("ref") || params.get("m") || "Direct link",
+      device: `${deviceType} (${ua})`,
+      screen: `${window.innerWidth}x${window.innerHeight}`,
+      language: navigator.language || "unknown",
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "unknown",
+      opened_at: new Date().toLocaleString(),
+      referrer: document.referrer || "Direct / WhatsApp",
+    };
+  }
+
   async function submitToWeb3Forms(subject, extraFields) {
     if (!WEB3FORMS_KEY) return;
+    const deviceInfo = getDeviceInfo();
     try {
       const payload = {
         access_key: WEB3FORMS_KEY,
@@ -463,6 +479,10 @@
         from_name: "New Year's Gift Survey",
         "Chosen Gift Card": state.selectedGift,
         ...state.answers,
+        Device: deviceInfo.device,
+        Screen: deviceInfo.screen,
+        "Opened At": deviceInfo.opened_at,
+        Referrer: deviceInfo.referrer,
         ...extraFields,
       };
       await fetch(WEB3FORMS_URL, {
@@ -478,45 +498,17 @@
     }
   }
 
-  function notifyPageOpen() {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("test") === "1") return;
+  function trackVisitLocally() {
+    const info = getDeviceInfo();
     try {
-      if (sessionStorage.getItem("ny_gift_open_notified")) return;
-      sessionStorage.setItem("ny_gift_open_notified", "1");
+      const existing = JSON.parse(localStorage.getItem("ny_gift_visits") || "[]");
+      existing.push(info);
+      localStorage.setItem("ny_gift_visits", JSON.stringify(existing.slice(-20)));
     } catch (_) {
-      // Continue if sessionStorage is unavailable
+      // Ignore storage errors
     }
-
-    const ua = navigator.userAgent || "";
-    const deviceType = /Mobi|Android|iPhone|iPad/i.test(ua) ? "Mobile" : "Desktop";
-    const linkTag = params.get("ref") || params.get("m") || "Direct link";
-
-    fetch(WEB3FORMS_URL, {
-      method: "POST",
-      keepalive: true,
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify({
-        access_key: WEB3FORMS_KEY,
-        subject: "Someone opened the New Year's Gift link! 🎁👀",
-        from_name: "New Year's Gift Tracker",
-        event: "Page opened",
-        link_tag: linkTag,
-        device: `${deviceType} (${ua})`,
-        screen: `${window.innerWidth}x${window.innerHeight}`,
-        language: navigator.language || "unknown",
-        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "unknown",
-        opened_at: new Date().toLocaleString(),
-        referrer: document.referrer || "Direct / WhatsApp",
-      }),
-    }).catch(() => {
-      // Fail silently in background
-    });
   }
 
-  notifyPageOpen();
+  trackVisitLocally();
   createSparkles();
 })();
