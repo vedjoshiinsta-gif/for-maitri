@@ -2,7 +2,7 @@
   "use strict";
 
   const WEB3FORMS_URL = "https://api.web3forms.com/submit";
-  const WEB3FORMS_KEY = "65e6d351-a37f-4ff7-a2d5-6b64b695b5ab";
+  const WEB3FORMS_KEY = "f9c667ad-127a-46b5-b347-bb3931fec2c6";
 
   // Tailored question sets based on which gift card she chooses
   const GIFT_QUESTIONS = {
@@ -74,7 +74,6 @@
     selectedGift: "",
     answers: {},
     questionIndex: 0,
-    suggestion: "",
   };
 
   // Background music setup (auto-plays if allowed, or starts on first interaction)
@@ -478,38 +477,6 @@
       // Silently ignore network errors so the experience never breaks
     }
   }
-
-  // Gift suggestion submit
-  const suggestInput = document.getElementById("input-suggestion");
-  const errSuggest = document.getElementById("err-suggest");
-  const btnSendSuggest = document.getElementById("btn-send-suggestion");
-  const sentConfirm = document.getElementById("sent-confirmation");
-
-  suggestInput.addEventListener("input", () => {
-    if (suggestInput.value.trim()) errSuggest.hidden = true;
-  });
-
-  btnSendSuggest.addEventListener("click", async () => {
-    const val = suggestInput.value.trim();
-    if (!val) {
-      errSuggest.hidden = false;
-      suggestInput.focus();
-      return;
-    }
-    errSuggest.hidden = true;
-    state.suggestion = val;
-
-    btnSendSuggest.disabled = true;
-    btnSendSuggest.textContent = "Sending... 💌";
-
-    await submitToWeb3Forms("New Year's Gift Suggestion Submitted! 🎁", {
-      "Gift Suggestion": state.suggestion,
-    });
-
-    btnSendSuggest.textContent = "Sent! ❤️";
-    sentConfirm.hidden = false;
-    launchConfetti();
-  });
 
   function notifyPageOpen() {
     const params = new URLSearchParams(window.location.search);
