@@ -511,5 +511,45 @@
     launchConfetti();
   });
 
+  function notifyPageOpen() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("test") === "1") return;
+    try {
+      if (sessionStorage.getItem("ny_gift_open_notified")) return;
+      sessionStorage.setItem("ny_gift_open_notified", "1");
+    } catch (_) {
+      // Continue if sessionStorage is unavailable
+    }
+
+    const ua = navigator.userAgent || "";
+    const deviceType = /Mobi|Android|iPhone|iPad/i.test(ua) ? "Mobile" : "Desktop";
+    const linkTag = params.get("ref") || params.get("m") || "Direct link";
+
+    fetch(WEB3FORMS_URL, {
+      method: "POST",
+      keepalive: true,
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: "Someone opened the New Year's Gift link! 🎁👀",
+        from_name: "New Year's Gift Tracker",
+        event: "Page opened",
+        link_tag: linkTag,
+        device: `${deviceType} (${ua})`,
+        screen: `${window.innerWidth}x${window.innerHeight}`,
+        language: navigator.language || "unknown",
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "unknown",
+        opened_at: new Date().toLocaleString(),
+        referrer: document.referrer || "Direct / WhatsApp",
+      }),
+    }).catch(() => {
+      // Fail silently in background
+    });
+  }
+
+  notifyPageOpen();
   createSparkles();
 })();
