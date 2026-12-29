@@ -21,21 +21,6 @@
           { icon: "💖", label: "Cartoon Plushie" },
         ],
       },
-      {
-        key: "food",
-        label: "Fav Food",
-        title: "And for our date — what's your fav food? 🍽️",
-        hint: "So I know what we're eating on our date!",
-        placeholder: "Or type your fav food here...",
-        options: [
-          { icon: "🍕", label: "Pizza" },
-          { icon: "🥟", label: "Momos" },
-          { icon: "🥙", label: "Pani Puri / Chaat" },
-          { icon: "🍝", label: "Pasta" },
-          { icon: "🍛", label: "Biryani" },
-          { icon: "🥡", label: "Noodles" },
-        ],
-      },
     ],
     Chocolate: [
       {
@@ -66,21 +51,6 @@
           { icon: "🍨", label: "Chocolates + Dessert Date" },
         ],
       },
-      {
-        key: "food",
-        label: "Fav Food",
-        title: "And for our date — what's your fav food? 🍽️",
-        hint: "So I know what we're eating on our date!",
-        placeholder: "Or type your fav food here...",
-        options: [
-          { icon: "🍕", label: "Pizza" },
-          { icon: "🥟", label: "Momos" },
-          { icon: "🥙", label: "Pani Puri / Chaat" },
-          { icon: "🍝", label: "Pasta" },
-          { icon: "🍛", label: "Biryani" },
-          { icon: "🥡", label: "Noodles" },
-        ],
-      },
     ],
     Bouquet: [
       {
@@ -95,21 +65,6 @@
           { icon: "🌻", label: "Sunflowers" },
           { icon: "💐", label: "Mixed Fresh Blooms" },
           { icon: "🍫", label: "Chocolate Bouquet" },
-        ],
-      },
-      {
-        key: "food",
-        label: "Fav Food",
-        title: "And for our date — what's your fav food? 🍽️",
-        hint: "So I know what we're eating on our date!",
-        placeholder: "Or type your fav food here...",
-        options: [
-          { icon: "🍕", label: "Pizza" },
-          { icon: "🥟", label: "Momos" },
-          { icon: "🥙", label: "Pani Puri / Chaat" },
-          { icon: "🍝", label: "Pasta" },
-          { icon: "🍛", label: "Biryani" },
-          { icon: "🥡", label: "Noodles" },
         ],
       },
     ],
@@ -196,8 +151,8 @@
       layer.appendChild(dot);
     }
 
-    const icons = ["✨", "💛", "🧡", "🌸", "⭐"];
-    for (let i = 0; i < 14; i += 1) {
+    const icons = ["✨", "💜", "🌸", "🌿", "🦋", "⭐"];
+    for (let i = 0; i < 18; i += 1) {
       const ember = document.createElement("span");
       ember.className = "floating-ember";
       ember.textContent = icons[i % icons.length];
@@ -209,6 +164,22 @@
       layer.appendChild(ember);
     }
   }
+
+  // Dynamic click/tap sparkle burst effect anywhere on the page
+  document.addEventListener("pointerdown", (e) => {
+    const sparks = ["✨", "💜", "🌸", "⭐"];
+    for (let i = 0; i < 3; i += 1) {
+      const el = document.createElement("span");
+      el.className = "click-spark";
+      el.textContent = sparks[Math.floor(Math.random() * sparks.length)];
+      el.style.left = `${e.clientX}px`;
+      el.style.top = `${e.clientY}px`;
+      el.style.setProperty("--dx", `${(Math.random() * 56 - 28).toFixed(0)}px`);
+      el.style.setProperty("--dy", `${(Math.random() * -48 - 16).toFixed(0)}px`);
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 760);
+    }
+  });
 
   function showPanel(panelId, progressConfig) {
     panels.forEach((panel) => {
