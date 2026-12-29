@@ -315,6 +315,70 @@ body {
   .ambient-polaroids {
     display: block;
   }
+
+  .mobile-polaroids {
+    display: none;
+  }
+}
+
+/* Mobile / tablet Polaroid fan */
+.mobile-polaroids {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  padding: 4px 0;
+}
+
+.m-polaroid {
+  margin: 0 -10px;
+  width: 88px;
+  padding: 5px 5px 14px;
+  background: #fffaf5;
+  border-radius: 5px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease;
+}
+
+.m-polaroid img {
+  display: block;
+  width: 100%;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.m-polaroid figcaption {
+  margin-top: 4px;
+  font-family: "Caveat", cursive;
+  font-size: 0.78rem;
+  color: #3a1f3d;
+  text-align: center;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.mp-1 {
+  transform: rotate(-8deg) translateY(4px);
+}
+
+.mp-2 {
+  transform: rotate(2deg) translateY(-4px);
+  z-index: 2;
+}
+
+.mp-3 {
+  transform: rotate(8deg) translateY(4px);
+}
+
+.thankyou-polaroid {
+  width: 116px;
+  margin: 0 auto 14px;
+  transform: rotate(2deg);
+}
+
+.thankyou-polaroid img {
+  height: 106px;
 }
 
 /* Main layout */
