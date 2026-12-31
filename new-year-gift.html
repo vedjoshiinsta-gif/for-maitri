@@ -18,6 +18,23 @@
   <script src="new-year-gift.js" defer></script>
 </head>
 <body>
+  <!-- Happy New Year 2027 Intro Animation -->
+  <div class="ny-intro-overlay" id="ny-intro" role="dialog" aria-modal="true" aria-labelledby="ny-intro-title">
+    <div class="ny-intro-content">
+      <div class="ny-year-badge" aria-hidden="true">
+        <span class="year-old">2026</span>
+        <span class="year-arrow">→</span>
+        <span class="year-new">2027</span>
+      </div>
+      <div class="ny-fireworks" aria-hidden="true">🎆✨🥂✨🎆</div>
+      <h1 class="ny-intro-title" id="ny-intro-title">Happy New Year!</h1>
+      <p class="ny-intro-sub">Wishing you the brightest, happiest year ahead ❤️</p>
+      <button type="button" class="btn btn-primary ny-skip-btn" id="btn-skip-intro">
+        See Your Surprise 🎁
+      </button>
+    </div>
+  </div>
+
   <!-- Background music (trimmed from 1:20 onward) -->
   <audio id="bg-music" src="media/new-year-song.mp3" loop preload="auto"></audio>
   <button

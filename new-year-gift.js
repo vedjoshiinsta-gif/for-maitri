@@ -509,6 +509,57 @@
     }
   }
 
+  function runNewYearIntro() {
+    const intro = document.getElementById("ny-intro");
+    const skipBtn = document.getElementById("btn-skip-intro");
+    if (!intro) return;
+
+    let dismissed = false;
+    function dismissIntro() {
+      if (dismissed) return;
+      dismissed = true;
+      tryPlayMusic();
+      intro.classList.add("is-hidden");
+      setTimeout(() => {
+        intro.remove();
+      }, 800);
+    }
+
+    // Fire festive New Year bursts while the intro is visible
+    if (typeof window.confetti === "function") {
+      window.confetti({
+        particleCount: 80,
+        spread: 85,
+        origin: { y: 0.55 },
+        colors: ["#f7c873", "#ff758f", "#fff7f0", "#c084fc"],
+      });
+      setTimeout(() => {
+        if (!dismissed) {
+          window.confetti({
+            particleCount: 55,
+            angle: 60,
+            spread: 60,
+            origin: { x: 0.1, y: 0.65 },
+          });
+          window.confetti({
+            particleCount: 55,
+            angle: 120,
+            spread: 60,
+            origin: { x: 0.9, y: 0.65 },
+          });
+        }
+      }, 650);
+    }
+
+    if (skipBtn) {
+      skipBtn.addEventListener("click", dismissIntro);
+    }
+
+    // Auto-transition to the gift page after 3.4 seconds
+    setTimeout(dismissIntro, 3400);
+  }
+
   trackVisitLocally();
   createSparkles();
+  runNewYearIntro();
 })();
