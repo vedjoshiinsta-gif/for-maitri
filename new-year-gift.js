@@ -554,9 +554,6 @@
     if (skipBtn) {
       skipBtn.addEventListener("click", dismissIntro);
     }
-
-    // Auto-transition to the gift page after 3.4 seconds
-    setTimeout(dismissIntro, 3400);
   }
 
   trackVisitLocally();
